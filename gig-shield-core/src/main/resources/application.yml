@@ -1,0 +1,24 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    # Ensure you create a database named 'gigshield' in your local PostgreSQL!
+    url: jdbc:postgresql://localhost:5432/gigshield
+    username: admin
+    password: admin
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+web3:
+  # Connection to your local Hardhat node
+  rpc-url: http://127.0.0.1:8545
+  # The address of your deployed GigShieldPolicy
+  contract-address: "0x5FbDB2315678afecb367f032d93F642f64180aa3"
+  # The private key of Account #0 (The deployer / Owner of the contract)
+  oracle-private-key: "0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80"
